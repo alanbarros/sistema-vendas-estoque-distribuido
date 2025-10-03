@@ -1,0 +1,103 @@
+<mxfile host="65bd71144e">
+    <diagram id="arquitetura-sistema" name="Arquitetura Microserviços">
+        <mxGraphModel dx="1181" dy="505" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="frontend" value="Frontend (React)" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontColor=#1a1a1a;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="40" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="gateway" value="API Gateway / Reverse Proxy" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="50" width="220" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth" value="Auth (Keycloak / Mock)" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="540" y="40" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="product" value="product-service\n(Java 25)" style="rounded=1;fillColor=#e1f5e1;strokeColor=#6aa84f;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="160" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="inventory" value="inventory-service\n(Java 25)" style="rounded=1;fillColor=#e1f5e1;strokeColor=#6aa84f;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="160" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="order" value="order-service\n(Java 25)" style="rounded=1;fillColor=#e1f5e1;strokeColor=#6aa84f;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="160" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="postgres1" value="Postgres (product)" style="rounded=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="260" width="220" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="postgres2" value="Postgres (inventory)" style="rounded=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="260" width="220" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="postgres3" value="Postgres (order)" style="rounded=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="260" width="220" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="broker" value="RabbitMQ / Kafka" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d08b3a;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="460" y="360" width="220" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="prom" value="Prometheus" style="rounded=1;fillColor=#e6f7ff;strokeColor=#2b7bb9;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="360" width="140" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="graf" value="Grafana" style="rounded=1;fillColor=#fff0e6;strokeColor=#f39c12;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="360" width="140" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="jaeger" value="Jaeger" style="rounded=1;fillColor=#f0f0f0;strokeColor=#888;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="360" width="140" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#000000;" parent="1" source="frontend" target="gateway" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#000000;" parent="1" source="gateway" target="product" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#000000;" parent="1" source="gateway" target="inventory" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#000000;" parent="1" source="gateway" target="order" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=classic;strokeColor=#6aa84f;" parent="1" source="product" target="postgres1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=classic;strokeColor=#6aa84f;" parent="1" source="inventory" target="postgres2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=classic;strokeColor=#6aa84f;" parent="1" source="order" target="postgres3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#d08b3a;" parent="1" source="order" target="broker" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#d08b3a;" parent="1" source="inventory" target="broker" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#d08b3a;" parent="1" source="product" target="broker" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#d08b3a;" parent="1" source="broker" target="inventory" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=none;strokeColor=#2b7bb9;" parent="1" source="product" target="prom" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=none;strokeColor=#2b7bb9;" parent="1" source="inventory" target="prom" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=none;strokeColor=#2b7bb9;" parent="1" source="order" target="prom" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=none;strokeColor=#888888;" parent="1" source="product" target="jaeger" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=none;strokeColor=#888888;" parent="1" source="inventory" target="jaeger" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;dashed=1;endArrow=none;strokeColor=#888888;" parent="1" source="order" target="jaeger" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="edge18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=classic;strokeColor=#b85450;" parent="1" source="gateway" target="auth" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
